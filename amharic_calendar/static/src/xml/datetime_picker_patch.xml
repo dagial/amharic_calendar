@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="amharic_calendar.DateTimePicker" t-inherit="web.DateTimePicker" t-inherit-mode="extension">
+        <xpath expr="//nav[contains(@class, 'o_datetime_picker_header')]" position="before">
+            <div class="btn-group btn-group-sm align-self-end" role="group" aria-label="Calendar language">
+                <button
+                    type="button"
+                    class="btn"
+                    t-att-class="state.calendarLanguage === 'english' ? 'btn-primary' : 'btn-light'"
+                    t-on-click="() => this.setCalendarLanguage('english')"
+                    tabindex="-1"
+                >
+                    English
+                </button>
+                <button
+                    type="button"
+                    class="btn"
+                    t-att-class="state.calendarLanguage === 'amharic' ? 'btn-primary' : 'btn-light'"
+                    t-on-click="() => this.setCalendarLanguage('amharic')"
+                    tabindex="-1"
+                >
+                    አማርኛ
+                </button>
+            </div>
+        </xpath>
+    </t>
+</templates>

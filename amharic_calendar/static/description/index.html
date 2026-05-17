@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amharic Calendar</title>
+    <style>
+        :root {
+            --ink: #1f2933;
+            --muted: #52616b;
+            --line: #d9e2ec;
+            --green: #157347;
+            --gold: #d99a00;
+            --red: #b42318;
+            --soft: #f5f7fa;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            background: #ffffff;
+        }
+
+        .o_page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+            gap: 32px;
+            align-items: center;
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(34px, 5vw, 56px);
+            line-height: 1.05;
+            font-weight: 750;
+            letter-spacing: 0;
+        }
+
+        h2 {
+            margin: 42px 0 16px;
+            font-size: 26px;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        p {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 24px 0 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            color: var(--ink);
+            background: #fff;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .badge.free {
+            border-color: rgba(21, 115, 71, 0.28);
+            color: var(--green);
+            background: rgba(21, 115, 71, 0.07);
+        }
+
+        .hero_image,
+        .screenshot {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--soft);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .feature {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px;
+            background: #ffffff;
+        }
+
+        .feature strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .feature span {
+            display: block;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .stripe {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            height: 8px;
+            margin: 0 0 22px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .stripe div:nth-child(1) {
+            background: var(--green);
+        }
+
+        .stripe div:nth-child(2) {
+            background: var(--gold);
+        }
+
+        .stripe div:nth-child(3) {
+            background: var(--red);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .gallery figure {
+            margin: 0;
+        }
+
+        figcaption {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .support {
+            margin-top: 42px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .support strong {
+            color: var(--ink);
+        }
+
+        @media (max-width: 820px) {
+            .hero,
+            .features,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .o_page {
+                padding-top: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="o_page">
+        <section class="hero">
+            <div>
+                <div class="stripe" aria-hidden="true"><div></div><div></div><div></div></div>
+                <h1>Amharic Calendar</h1>
+                <p>
+                    Add Ethiopian Amharic calendar support to Odoo date and datetime fields while
+                    keeping the standard Gregorian values Odoo uses behind the scenes.
+                </p>
+                <p>
+                    The module is lightweight, simple to install, and made for teams that work with
+                    Ethiopian dates every day.
+                </p>
+                <div class="badges" aria-label="Module details">
+                    <span class="badge free">Free</span>
+                    <span class="badge">Odoo 18</span>
+                    <span class="badge">Localization</span>
+                    <span class="badge">Author: Dagem Alemayehu</span>
+                </div>
+            </div>
+            <img class="hero_image" src="images/Calendar_amharic_view.png" alt="Odoo date picker showing Amharic Ethiopian calendar labels">
+        </section>
+
+        <section>
+            <h2>What It Adds</h2>
+            <div class="features">
+                <div class="feature">
+                    <strong>Amharic Calendar View</strong>
+                    <span>Show Ethiopian calendar months and dates directly inside Odoo's web date picker.</span>
+                </div>
+                <div class="feature">
+                    <strong>Gregorian Compatibility</strong>
+                    <span>Keep Odoo records, reports, and database values compatible with standard Gregorian dates.</span>
+                </div>
+                <div class="feature">
+                    <strong>No Configuration</strong>
+                    <span>Install the module and the date picker patch loads automatically in the backend.</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Screenshots</h2>
+            <div class="gallery">
+                <figure>
+                    <img class="screenshot" src="images/Calendar_amharic_view.png" alt="Amharic Ethiopian calendar view in Odoo">
+                    <figcaption>Amharic Ethiopian calendar display in the Odoo datetime picker.</figcaption>
+                </figure>
+                <figure>
+                    <img class="screenshot" src="images/calendar_gregorian_view.png" alt="Gregorian calendar view in Odoo">
+                    <figcaption>Standard Gregorian date behavior remains available and compatible.</figcaption>
+                </figure>
+                <figure>
+                    <img class="screenshot" src="images/Calendar_how_the_data_is_stored.png" alt="Stored Gregorian date data in Odoo">
+                    <figcaption>Odoo stores the underlying date value normally for records and reports.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="support">
+            <p><strong>Author:</strong> Dagem Alemayehu</p>
+            <p><strong>License:</strong> LGPL-3. This module is provided free of charge.</p>
+        </section>
+    </main>
+</body>
+</html>
